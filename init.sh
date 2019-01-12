@@ -3,6 +3,8 @@
 # Initialization script for vim and bash
 #
 
+echo
+
 # For prettier echo
 red='\033[0;91m'
 green='\033[0;92m'
