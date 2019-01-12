@@ -1,4 +1,33 @@
 #!/bin/bash
+# 
+# .xinitrc
+#
+# Executed by startx
+
+# Lower delay until first repeat and increase repetition frequency
+xset r rate 300 30 &
+
+source $HOME/.zshrc &
+
+# Keyboard setup
+# English(US)   default
+# Swedish       secondary
+# Toggle: alt+shift
+# Caps -> Super (Windows key)
+setxkbmap -model pc105 \
+        -layout us,se \
+        -variant ,nodeadkeys \
+        -option grp:alt_shift_toggle \
+        caps:super &
+
+workscreens &
+
+# Load ssh agent and add id_rsa
+#eval "$(ssh-agent -s)" 2>&1 >/dev/null &
+#ssh-add ~/.ssh/id_rsa 2>&1 >/dev/null &
+xss-lock -- i3lock -n &
+
+#!/bin/bash
 #
 # Initialization script for vim and bash
 #
@@ -135,11 +164,13 @@ git_info() {
       msg+="|${color_green}\u2191${color_reset}"
     fi
 
-    msg+=") "
+    msg+=")"
 
     if [[ $git_status =~ $untracked_files
       || $git_status =~ $not_staged 
       || $git_status =~ $staged ]]; then
+    
+      msg+=" "
 
       if [[ $git_status =~ $untracked_files ]]; then
         msg+="${color_red}\u271A${color_reset}"
