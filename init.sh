@@ -96,20 +96,6 @@ color_blue="\033[0;34m"
 color_white="\033[0;37m"
 color_reset="\033[0m"
 
-# git_color() {
-#   local git_status="$(git status 2> /dev/null)"
-
-#   if [[ ! $git_status =~ "working directory clean" ]]; then
-#     echo -e $color_red
-#   elif [[ $git_status =~ "Your branch is ahead of" ]]; then
-#     echo -e $color_yelloW
-#   elif [[ $git_status =~ "nothing to commit" ]]; then
-#     echo -e $color_green
-#   else
-#     echo -e $color_ochre
-#   fi
-# }
-
 git_info() {
   local git_status="$(git status 2> /dev/null)"
   local on_branch="On branch ([^${IFS}]*)"
@@ -172,7 +158,6 @@ PS1+=" \$(git_info)"
 # newline + '#' for root otherwise $
 PS1+="\n\$ "
 export PS1
-
 
 
 # enable color support of ls and also add handy aliases
@@ -246,6 +231,11 @@ cd() {
   builtin cd "$@" && ls -F
 }
 EOL
+
+if command -v vim &>/dev/null && command -v git &>/dev/null; then
+  pprint "Setting vim as the default git editor" 
+  git config --global core.editor vim
+fi
 
 if [ -f "$HOME/.vimrc" ]; then
   pprint "Found a .vimrc file, moving to .vimrc.bak"
