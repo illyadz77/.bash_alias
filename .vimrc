@@ -155,14 +155,12 @@ nnoremap == m`gg=G``zz
 
 " Press <tab>j or <tab>k to insert a row below or above the current line 
 " respectively. Works with modifiers ([count]<tab>j) e.g. 5<tab>j
-" Note: Requires vim-unimpaired, otherwise use m`o<esc>`` and m`O<esc>``
-nmap <leader>j ]<space>
-nmap <leader>k [<space>
+nmap <leader>j o<esc>k
+nmap <leader>k O<esc>j
 
 " Bubble a line up or down
-" Note: Requires vim-unimpaired, otherwise use ddkP and ddp
-nmap <localleader>k [e
-nmap <localleader>j ]e
+nmap <localleader>k ddkP
+nmap <localleader>j ddp
 
 " ==================================[ Folding ]==================================
 
