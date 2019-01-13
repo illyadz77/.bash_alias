@@ -1,8 +1,10 @@
 #!/bin/bash
 #
 # Initialization script for vim, git, bash and tmux
+# 
+# Example usage:
 #
-# ./init.sh [vim|git|tmux|bash]
+# ./init.sh bash vim
 #
 
 while [[ $# -gt 0 ]];
@@ -10,11 +12,10 @@ do
   opt="$1"
   shift;
   case "$opt" in
-    "bash") init_bash=true; 
-    "vim") init_vim=true;
-    "git") init_git=true;
-    "tmux") init_tmux=true;
-    *) echo >&2 "Invalid option: $@, choose one of: git, tmux, bash, vim"; exit 1;;
+    "bash") init_bash=true ;;
+    "vim") init_vim=true ;;
+    "tmux") init_tmux=true ;;
+    *) echo >&2 "Invalid option: $@, choose one of: tmux, bash, vim"; exit 1;;
   esac
 done
 
@@ -62,7 +63,6 @@ command -v bash &>/dev/null && bash_exists=true
 [[ $init_vim = true && ! $vim_exists = true ]] && pprint_error "could not find vim in path"
 [[ $init_tmux = true && ! $tmux_exists = true ]] && pprint_error "could not find tmux in path"
 [[ $init_bash = true && ! $bash_exists = true ]] && pprint_error "could not find bash in path"
-[[ $init_git = true && ! $git_exists = true ]] && pprint_error "could not find git in path"
 
 fetch_from_url_and_replace() {
   # Fetches a file from the url at $1 and puts it at $HOME/$2
@@ -90,11 +90,10 @@ fetch_from_url_and_replace() {
 
 # ==========[ Vim setup ]==========
 [[ $init_vim = true ]] && fetch_from_url_and_replace $vimrc_url ".vimrc"
+[[ $init_vim = true && $git_exists = true ]] && git config --global core.editor vim
 
 # ==========[ Tmux setup ]==========
 [[ $init_tmux = true ]] && fetch_from_url_and_replace $tmux_config_url ".tmux.conf"
 
-# ==========[ Git setup ]==========
-[[ $init_git = true && $init_vim = true ]] && git config --global core.editor vim
 
 pprint "Done!"
