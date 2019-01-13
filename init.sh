@@ -2,6 +2,19 @@
 #
 # Initialization script for vim, git, bash and tmux
 #
+# ./init.sh [vim|git|tmux|bash]
+#
+
+while [[ $# -gt 0 ]];
+do
+  case "$opt" in
+    "bash") init_bash=true; shift;;
+    "vim") init_vim=true; shift;;
+    "git") init_git=true; shift;;
+    "tmux") init_tmux=true; shift;;
+    *) echo >&2 "Invalid option: $@, choose one of: git, tmux, bash, vim"; exit 1;;
+  esac
+done
 
 # Exit on fail
 set -e
@@ -49,32 +62,11 @@ command -v git &>/dev/null && git_exists=true
 command -v tmux &>/dev/null && tmux_exists=true
 command -v bash &>/dev/null && bash_exists=true
 
-# Set which features should be installed
-if [ $bash_exists = true ]; then
-  pprint "could not find bash in path, skipping..."
-  init_bash=false
-fi
-
-if [ $vim_exists = true ]; then
-  pprint "could not find vim in path, skipping..."
-  init_vim=false
-fi
-
-if [ $tmux_exists = true ]; then
-  pprint "could not find tmux in path, skipping..."
-  init_tmux=false
-fi
-
-if [ $git_exists = true ]; then
-  pprint "could not find git in path, skipping..."
-  init_git=false
-fi
-
 # # Missing & requested config check
-# [[ $init_vim = true && ! $vim_exists = true ]] && pprint_error "could not find vim in path"
-# [[ $init_tmux = true && ! $tmux_exists = true ]] && pprint_error "could not find tmux in path"
-# [[ $init_bash = true && ! $bash_exists = true ]] && pprint_error "could not find bash in path"
-# [[ $init_git = true && ! $git_exists = true ]] && pprint_error "could not find git in path"
+[[ $init_vim = true && ! $vim_exists = true ]] && pprint_error "could not find vim in path"
+[[ $init_tmux = true && ! $tmux_exists = true ]] && pprint_error "could not find tmux in path"
+[[ $init_bash = true && ! $bash_exists = true ]] && pprint_error "could not find bash in path"
+[[ $init_git = true && ! $git_exists = true ]] && pprint_error "could not find git in path"
 
 fetch_from_url_and_replace() {
   # Fetches a file from the url at $1 and puts it at $HOME/$2
