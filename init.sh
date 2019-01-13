@@ -10,10 +10,10 @@ do
   opt="$1"
   shift;
   case "$opt" in
-    "bash") init_bash=true; shift;;
-    "vim") init_vim=true; shift;;
-    "git") init_git=true; shift;;
-    "tmux") init_tmux=true; shift;;
+    "bash") init_bash=true; 
+    "vim") init_vim=true;
+    "git") init_git=true;
+    "tmux") init_tmux=true;
     *) echo >&2 "Invalid option: $@, choose one of: git, tmux, bash, vim"; exit 1;;
   esac
 done
