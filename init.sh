@@ -101,14 +101,6 @@ if [[ $init_bash = true ]]; then
       echo 'source ~/.bashrc' >> ~/.bash_profile
     fi
   fi
-
-  if command -v kubectl &>/dev/null; then
-    pprint "Detected kubectl, adding auto completion to .bashrc"
-    if ! fgrep -xq "source <(kubectl completion bash)" ~/.bashrc ; then
-      echo >> ~/.bashrc
-      echo "source <(kubectl completion bash)" >> ~/.bashrc
-    fi
-  fi
 fi
 
 # ==========[ Vim setup ]==========
