@@ -197,6 +197,13 @@ if [ -z "$SSH_AUTH_SOCK" ] ; then
 fi
 EOL
 
+pprint "Adding case-insensitive tab completion to inputrc..."
+
+# If ~./inputrc doesn't exist yet, first include the original /etc/inputrc so we don't override it
+if [ ! -a ~/.inputrc ]; then echo '$include /etc/inputrc' > ~/.inputrc; fi
+
+# Add option to ~/.inputrc to enable case-insensitive tab completion
+echo 'set completion-ignore-case On' >> ~/.inputrc
 
 if [ -f "$HOME/.bash_aliases" ]; then
   pprint "Found a .bash_aliases file, moving to .bash_aliases.bak"
