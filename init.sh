@@ -6,6 +6,12 @@
 # Exit on fail
 set -e
 
+# Set which features to init
+init_bash=true
+init_vim=true
+init_git=true
+init_tmux=true
+
 # Links to configuration files
 gist_url='https://gist.githubusercontent.com/sebnyberg/92587e2423feabc02156e600781e90ac'
 
@@ -13,12 +19,6 @@ vimrc_url="${gist_url}/raw/.vimrc"
 bashrc_url="${gist_url}/raw/.bashrc"
 bash_aliases_url="${gist_url}/raw/.bash_aliases"
 tmux_config_url="${gist_url}/raw/.tmux.conf"
-
-# Set which features should be installed
-init_vim=true
-init_git=true
-init_bash=true
-init_tmux=true
 
 # Terminal echo colors
 color_red='\033[0;91m'
@@ -49,11 +49,32 @@ command -v git &>/dev/null && git_exists=true
 command -v tmux &>/dev/null && tmux_exists=true
 command -v bash &>/dev/null && bash_exists=true
 
-# Missing & requested config check
-[[ $init_vim = true && ! $vim_exists = true ]] && pprint_error "could not find vim in path"
-[[ $init_tmux = true && ! $tmux_exists = true ]] && pprint_error "could not find tmux in path"
-[[ $init_bash = true && ! $bash_exists = true ]] && pprint_error "could not find bash in path"
-[[ $init_git = true && ! $git_exists = true ]] && pprint_error "could not find git in path"
+# Set which features should be installed
+if [ $bash_exists = true ]; then
+  pprint "could not find bash in path, skipping..."
+  init_bash=false
+fi
+
+if [ $vim_exists = true ]; then
+  pprint "could not find vim in path, skipping..."
+  init_vim=false
+fi
+
+if [ $tmux_exists = true ]; then
+  pprint "could not find tmux in path, skipping..."
+  init_tmux=false
+fi
+
+if [ $git_exists = true ]; then
+  pprint "could not find git in path, skipping..."
+  init_git=false
+fi
+
+# # Missing & requested config check
+# [[ $init_vim = true && ! $vim_exists = true ]] && pprint_error "could not find vim in path"
+# [[ $init_tmux = true && ! $tmux_exists = true ]] && pprint_error "could not find tmux in path"
+# [[ $init_bash = true && ! $bash_exists = true ]] && pprint_error "could not find bash in path"
+# [[ $init_git = true && ! $git_exists = true ]] && pprint_error "could not find git in path"
 
 fetch_from_url_and_replace() {
   # Fetches a file from the url at $1 and puts it at $HOME/$2
