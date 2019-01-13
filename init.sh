@@ -55,7 +55,7 @@ HISTCONTROL=ignoreboth
 shopt -s histappend
 
 # ignore case when using cd
-bind 'set-completion-ignore-case on'
+bind 'set completion-ignore-case On'
 
 # for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
 HISTSIZE=1000
@@ -198,12 +198,6 @@ fi
 EOL
 
 pprint "Adding case-insensitive tab completion to inputrc..."
-
-# If ~./inputrc doesn't exist yet, first include the original /etc/inputrc so we don't override it
-if [ ! -a ~/.inputrc ]; then echo '$include /etc/inputrc' > ~/.inputrc; fi
-
-# Add option to ~/.inputrc to enable case-insensitive tab completion
-echo 'set completion-ignore-case On' >> ~/.inputrc
 
 if [ -f "$HOME/.bash_aliases" ]; then
   pprint "Found a .bash_aliases file, moving to .bash_aliases.bak"
