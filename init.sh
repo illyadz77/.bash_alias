@@ -85,14 +85,14 @@ fetch_from_url_and_replace() {
 }
 
 # ==========[ Bash setup ]==========
-[ $init_bash = true ] && fetch_from_url_and_replace $bashrc_url ".bashrc"
-[ $init_bash = true ] && fetch_from_url_and_replace $bash_aliases_url ".bash_aliases"
+[[ $init_bash = true ]] && fetch_from_url_and_replace $bashrc_url ".bashrc"
+[[ $init_bash = true ]] && fetch_from_url_and_replace $bash_aliases_url ".bash_aliases"
 
 # ==========[ Vim setup ]==========
-[ $init_vim = true ] && fetch_from_url_and_replace $vimrc_url ".vimrc"
+[[ $init_vim = true ]] && fetch_from_url_and_replace $vimrc_url ".vimrc"
 
 # ==========[ Tmux setup ]==========
-[ $init_tmux = true ] && fetch_from_url_and_replace $tmux_config_url ".tmux.conf"
+[[ $init_tmux = true ]] && fetch_from_url_and_replace $tmux_config_url ".tmux.conf"
 
 # ==========[ Git setup ]==========
 [[ $init_git = true && $init_vim = true ]] && git config --global core.editor vim
