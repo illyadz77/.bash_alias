@@ -7,6 +7,8 @@
 
 while [[ $# -gt 0 ]];
 do
+  opt="$1"
+  shift;
   case "$opt" in
     "bash") init_bash=true; shift;;
     "vim") init_vim=true; shift;;
@@ -18,12 +20,6 @@ done
 
 # Exit on fail
 set -e
-
-# Set which features to init
-init_bash=true
-init_vim=true
-init_git=true
-init_tmux=true
 
 # Links to configuration files
 gist_url='https://gist.githubusercontent.com/sebnyberg/92587e2423feabc02156e600781e90ac'
