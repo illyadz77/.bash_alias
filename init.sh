@@ -197,8 +197,6 @@ if [ -z "$SSH_AUTH_SOCK" ] ; then
 fi
 EOL
 
-pprint "Adding case-insensitive tab completion to inputrc..."
-
 if [ -f "$HOME/.bash_aliases" ]; then
   pprint "Found a .bash_aliases file, moving to .bash_aliases.bak"
   mv $HOME/.bash_aliases $HOME/.bash_aliases.bak
