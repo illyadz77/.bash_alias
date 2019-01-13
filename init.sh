@@ -109,7 +109,6 @@ fi
 
 # ==========[ Tmux setup ]==========
 [[ $init_tmux = true ]] && fetch_from_url_and_replace $tmux_config_url ".tmux.conf"
-[[ $init_tmux = true ]] && fetch_from_url_and_replace $tmux_config_url ".tmux.conf"
 
 
 pprint "Done!"
