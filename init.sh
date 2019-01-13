@@ -1,33 +1,4 @@
 #!/bin/bash
-# 
-# .xinitrc
-#
-# Executed by startx
-
-# Lower delay until first repeat and increase repetition frequency
-xset r rate 300 30 &
-
-source $HOME/.zshrc &
-
-# Keyboard setup
-# English(US)   default
-# Swedish       secondary
-# Toggle: alt+shift
-# Caps -> Super (Windows key)
-setxkbmap -model pc105 \
-        -layout us,se \
-        -variant ,nodeadkeys \
-        -option grp:alt_shift_toggle \
-        caps:super &
-
-workscreens &
-
-# Load ssh agent and add id_rsa
-#eval "$(ssh-agent -s)" 2>&1 >/dev/null &
-#ssh-add ~/.ssh/id_rsa 2>&1 >/dev/null &
-xss-lock -- i3lock -n &
-
-#!/bin/bash
 #
 # Initialization script for vim and bash
 #
@@ -35,17 +6,17 @@ xss-lock -- i3lock -n &
 echo 
 
 # For prettier echo
-red='\033[0;91m'
-green='\033[0;92m'
-yellow='\033[0;93m'
-blue='\033[0;94m'
-purple='\033[0;95m'
-cyan='\033[0;96m'
-white='\033[0;97m'
+color_red='\033[0;91m'
+color_green='\033[0;92m'
+color_yellow='\033[0;93m'
+color_blue='\033[0;94m'
+color_purple='\033[0;95m'
+color_cyan='\033[0;96m'
+color_white='\033[0;97m'
 color_off='\033[0m'
 
 pprint() {
-  echo -e "[${purple}Dotfiles setup${color_off}]: ${green}${1}${color_off}"
+  echo -e "[${purple}Dotfiles setup${color_off}]: ${color_green}${1}${color_off}"
 }
 
 # Bash config
