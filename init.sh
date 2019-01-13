@@ -96,8 +96,15 @@ if [[ $init_bash = true ]]; then
   if [ ! -f $HOME/.bash_profile ]; then
     echo 'source ~/.bashrc' > ~/.bash_profile
   else # file exists
-    if ! fgrep -xq "source ~/.bashrc" .bash_profile; then
+    if ! fgrep -xq "source ~/.bashrc" ~/.bash_profile; then
       echo 'source ~/.bashrc' >> ~/.bash_profile
+    fi
+  fi
+
+  if command -v kubectl &>/dev/null; then
+    pprint "Detected kubectl, adding auto completion to .bashrc"
+    if ! fgrep -xq "source <(kubectl completion bash)" ~/.bashrc ; then
+      echo "source <(kubectl completion bash)" >> ~/.bashrc
     fi
   fi
 fi
