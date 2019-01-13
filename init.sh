@@ -7,6 +7,18 @@
 # ./init.sh bash vim
 #
 
+# Exit on fail
+set -e
+
+# Links to configuration files
+gist_url='https://gist.githubusercontent.com/sebnyberg/92587e2423feabc02156e600781e90ac'
+
+vimrc_url="${gist_url}/raw/.vimrc"
+bashrc_url="${gist_url}/raw/.bashrc"
+bash_aliases_url="${gist_url}/raw/.bash_aliases"
+tmux_config_url="${gist_url}/raw/.tmux.conf"
+
+# Parse arguments
 while [[ $# -gt 0 ]];
 do
   opt="$1"
@@ -18,17 +30,6 @@ do
     *) echo >&2 "Invalid option: $@, choose one of: tmux, bash, vim"; exit 1;;
   esac
 done
-
-# Exit on fail
-set -e
-
-# Links to configuration files
-gist_url='https://gist.githubusercontent.com/sebnyberg/92587e2423feabc02156e600781e90ac'
-
-vimrc_url="${gist_url}/raw/.vimrc"
-bashrc_url="${gist_url}/raw/.bashrc"
-bash_aliases_url="${gist_url}/raw/.bash_aliases"
-tmux_config_url="${gist_url}/raw/.tmux.conf"
 
 # Terminal echo colors
 color_red='\033[0;91m'
